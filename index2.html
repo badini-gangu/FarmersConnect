@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Farmers Connect — Single File (8 pages)</title>
+  <meta name="description" content="Farmers Connect - a single-file static site with 8 pages (hash routing)">
+
+  <style>
+    /* ---------- Basic reset & fonts ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; font-family: "Segoe UI", Roboto, Arial, sans-serif; background:#f5f9f8; color:#222; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width:1100px; margin:0 auto; padding:20px; }
+
+    /* ---------- Navbar ---------- */
+    nav { background:#2e7d32; color:#fff; padding:12px 20px; position:sticky; top:0; z-index:1000; box-shadow:0 2px 6px rgba(0,0,0,0.08);}
+    nav .nav-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; max-width:1100px; margin:0 auto; }
+    nav .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:1.15rem; }
+    nav .brand .logo { width:36px; height:36px; border-radius:6px; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; }
+    nav ul { list-style:none; display:flex; gap:14px; align-items:center; margin-left:10px; }
+    nav li a { padding:8px 10px; border-radius:6px; display:inline-block; font-weight:500; color:#e9f5ee; }
+    nav li a.active, nav li a:hover { background:rgba(255,255,255,0.08); color:#fff; }
+
+    /* ---------- Layout ---------- */
+    header.hero { background-image:url('https://picsum.photos/1200/600?grayscale'); background-size:cover; background-position:center; padding:80px 20px; color:#fff; }
+    .hero-inner { background: rgba(46,125,50,0.72); padding:32px; border-radius:10px; max-width:900px; margin: 0 auto; text-align:center; }
+    .hero-inner h1 { font-size:2.6rem; margin-bottom:10px; }
+    .hero-inner p { font-size:1.05rem; margin-bottom:18px; }
+
+    main .page { display:none; padding:30px 0; }
+    main .page.active { display:block; }
+
+    /* ---------- Cards / Grid ---------- */
+    .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:18px; }
+    .card { background:#fff; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06); overflow:hidden; transition:transform 0.18s; }
+    .card:hover { transform:translateY(-6px); }
+    .card img { width:100%; height:160px; object-fit:cover; display:block; }
+    .card .card-body { padding:14px; }
+    .card h3 { margin-bottom:8px; font-size:1.05rem; }
+    .card p { color:#555; font-size:0.95rem; line-height:1.45; }
+
+    /* ---------- Footer ---------- */
+    footer { background:#2e7d32; color:#fff; padding:18px; text-align:center; margin-top:28px; border-top:4px solid rgba(255,255,255,0.03); }
+
+    /* ---------- Utilities ---------- */
+    .btn { display:inline-block; padding:10px 16px; border-radius:8px; background:#fff; color:#2e7d32; font-weight:600; cursor:pointer; }
+    .muted { color:#666; font-size:0.95rem; }
+    .two-col { display:grid; grid-template-columns: 1fr 360px; gap:20px; align-items:start; }
+    .faq-item { background:#fff; padding:12px 14px; border-radius:8px; margin-bottom:10px; box-shadow:0 6px 12px rgba(0,0,0,0.04); }
+    @media(max-width:880px) { .two-col { grid-template-columns: 1fr; } nav ul { display:none; } nav .hamburger { display:inline-block; } }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="brand">
+          <div class="logo">🌾</div>
+          Farmers Connect
+        </div>
+        <!-- desktop nav -->
+        <ul id="top-nav">
+          <li><a href="#/home" data-route="home">Home</a></li>
+          <li><a href="#/marketplace" data-route="marketplace">Marketplace</a></li>
+          <li><a href="#/techniques" data-route="techniques">Techniques</a></li>
+          <li><a href="#/services" data-route="services">Services</a></li>
+          <li><a href="#/blog" data-route="blog">Blog</a></li>
+          <li><a href="#/faq" data-route="faq">FAQ</a></li>
+          <li><a href="#/about" data-route="about">About</a></li>
+          <li><a href="#/contact" data-route="contact">Contact</a></li>
+        </ul>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="btn" href="#/marketplace">Start</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner container">
+      <h1>Welcome to Farmers Connect</h1>
+      <p>Bringing farmers and buyers together — marketplace, techniques, resources and community in one place.</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+        <a class="btn" href="#/marketplace">Go to marketplace</a>
+        <a class="btn" href="#/techniques" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.18)">Learn techniques</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN: eight "pages" are sections toggled by JS -->
+  <main class="container" id="app">
+    <!-- HOME (page 1) -->
+    <section id="page-home" class="page active" aria-labelledby="home-title">
+      <h2 id="home-title">Home</h2>
+      <p class="muted">Overview & highlights</p>
+
+      <div class="grid">
+        <div class="card">
+          <img src="C:\Users\gango\Downloads\Marketplace.jpg" alt="Marketplace (replace images/Marketplace.jpg)">
+          <div class="card-body">
+            <h3>Marketplace</h3>
+            <p>Buy and sell produce directly — transparent pricing, farmer profiles and secure pickup options.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="C:\Users\gango\Downloads\Modern Techniques.jpg" alt="Techniques">
+          <div class="card-body">
+            <h3>Modern Techniques</h3>
+            <p>Practical guides: drip irrigation, soil testing, organic fertilization and post-harvest care.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="C:\Users\gango\Downloads\Connect.jpeg" alt="Connect">
+          <div class="card-body">
+            <h3>Connect</h3>
+            <p>Find buyers, cooperatives and extension officers near you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKETPLACE (page 2) -->
+    <section id="page-marketplace" class="page" aria-labelledby="marketplace-title">
+      <h2 id="marketplace-title">Marketplace</h2>
+      <p class="muted">Browse produce & sellers</p>
+
+      <div class="grid" style="margin-top:20px;">
+        <!-- sample items -->
+        <div class="card">
+          <img src="C:\Users\gango\Downloads\Tomatoes.jpeg" alt="Item">
+          <div class="card-body"><h3>Fresh Tomatoes</h3><p>1 tonne available — Direct from farmer. Location: Telangana.</p></div>
+        </div>
+        <div class="card">
+          <img src="C:\Users\gango\Downloads\Millets.jpg"alt="Item">
+          <div class="card-body"><h3>Organic Millet</h3><p>500 kg — Certified organic, great for local supply chains.</p></div>
+        </div>
+        <div class="card">
+          <img src="C:\Users\gango\Downloads\Green chillies.jpeg" alt="Item">
+          <div class="card-body"><h3>Green Chillies</h3><p>200 kg — Harvested this week, ready to ship.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNIQUES (page 3) -->
+    <section id="page-techniques" class="page" aria-labelledby="techniques-title">
+      <h2 id="techniques-title">Techniques</h2>
+      <p class="muted">Practical how-tos</p>
+
+      <div class="two-col" style="margin-top:18px;">
+        <div>
+          <h3>Drip Irrigation</h3>
+          <p class="muted">Reduce water use and improve yields by delivering water directly to roots.</p>
+          <ul style="margin-top:10px; padding-left:18px;">
+            <li>Choose right emitter spacing</li>
+            <li>Regularly flush filters</li>
+            <li>Monitor soil moisture with sensors</li>
+          </ul>
+
+          <h3 style="margin-top:16px">Organic Fertilizers</h3>
+          <p class="muted">Compost, vermi-compost and green manures maintain soil health long-term.</p>
+        </div>
+
+        <aside>
+          <div class="card" style="padding:14px;">
+            <h3>Quick Tutorials</h3>
+            <p class="muted">Download printable guides or view short videos (replace links with your resources).</p>
+            <a class="btn" href="#/contact">Request guide</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES (page 4) -->
+    <section id="page-services" class="page" aria-labelledby="services-title">
+      <h2 id="services-title">Services</h2>
+      <p class="muted">What Farmers Connect provides</p>
+
+      <div class="grid" style="margin-top:18px;">
+        <div class="card"><img src="C:\Users\gango\Downloads\Logistics.jpg" alt="service"><div class="card-body"><h3>Logistics</h3><p>Help moving produce from farm to market.</p></div></div>
+        <div class="card"><img src="C:\Users\gango\Downloads\Soil.jpg" alt="service"><div class="card-body"><h3>Soil Testing</h3><p>Affordable soil nutrition testing and recommendations.</p></div></div>
+        <div class="card"><img src="C:\Users\gango\OneDrive\Desktop\Training.jpg"alt="service"><div class="card-body"><h3>Training</h3><p>On-site or online training modules for groups/coops.</p></div></div>
+      </div>
+    </section>
+
+    <!-- BLOG (page 5) -->
+    <section id="page-blog" class="page" aria-labelledby="blog-title">
+      <h2 id="blog-title">Blog</h2>
+      <p class="muted">Latest stories & tips</p>
+
+      <div style="margin-top:12px;">
+        <article class="card" style="display:flex; gap:12px; align-items:stretch;">
+          <img src="C:\Users\gango\Downloads\drip.jpeg" style="width:300px;height:200px;object-fit:cover" alt="blog">
+          <div class="card-body">
+            <h3>How to set up low-cost drip lines</h3>
+            <p class="muted">Step-by-step guide for small farms.</p>
+          </div>
+        </article>
+        <article class="card" style="display:flex; gap:12px; align-items:stretch; margin-top:12px;">
+          <img src="C:\Users\gango\Downloads\organic.jpeg"" style="width:300px;height:200px;object-fit:cover" alt="blog">
+          <div class="card-body">
+            <h3>Organic fertilizers that actually work</h3>
+            <p class="muted">A farmer-tested comparison of compost mixes.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ (page 6) -->
+    <section id="page-faq" class="page" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+      <p class="muted">Common user questions</p>
+
+      <div style="margin-top:12px;">
+        <div class="faq-item"><strong>Q:</strong> How do I list my produce?<br><span class="muted">A: Create a farmer profile (coming soon) — for now contact us via email.</span></div>
+        <div class="faq-item"><strong>Q:</strong> Can I request soil testing?<br><span class="muted">A: Yes — check Services or contact support.</span></div>
+      </div>
+    </section>
+
+    <!-- ABOUT (page 7) -->
+    <section id="page-about" class="page" aria-labelledby="about-title">
+      <h2 id="about-title">About Farmers Connect</h2>
+      <p class="muted">Our mission & story</p>
+
+      <div style="margin-top:12px;">
+        <p>Farmers Connect was built to reduce the middlemen, help farmers access fair prices and share modern techniques. Replace this placeholder text with your actual mission, team bios, and impact stats.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT (page 8) -->
+    <section id="page-contact" class="page" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="muted">Reach out to us</p>
+
+      <div style="margin-top:10px; display:grid; gap:12px; max-width:700px;">
+        <div class="card" style="padding:14px;">
+          <h3>Email</h3>
+          <p class="muted">info@farmersconnect.com</p>
+          <h3 style="margin-top:10px">Phone</h3>
+          <p class="muted">+91 12345 67890</p>
+        </div>
+
+        <div class="card" style="padding:14px;">
+          <h3>Send a message</h3>
+          <form id="contact-form">
+            <label style="display:block;margin-bottom:6px">Your name</label>
+            <input type="text" name="name" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd;margin-bottom:8px">
+            <label style="display:block;margin-bottom:6px">Message</label>
+            <textarea name="message" required rows="4" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd"></textarea>
+            <div style="margin-top:8px;"><button class="btn" type="submit">Send</button></div>
+            <p id="contact-msg" class="muted" style="margin-top:8px;display:none"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> Farmers Connect — All rights reserved</small>
+    </div>
+  </footer>
+
+  <!-- ---------- Router & small behaviors ---------- -->
+  <script>
+    // Pages config: key is route name -> element id
+    const routes = {
+      home: 'page-home',
+      marketplace: 'page-marketplace',
+      techniques: 'page-techniques',
+      services: 'page-services',
+      blog: 'page-blog',
+      faq: 'page-faq',
+      about: 'page-about',
+      contact: 'page-contact'
+    };
+
+    // update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // On DOM ready
+    (function() {
+      // Navigation: highlight active link
+      function setActiveLink(route) {
+        document.querySelectorAll('nav a[data-route]').forEach(a => {
+          if (a.dataset.route === route) a.classList.add('active');
+          else a.classList.remove('active');
+        });
+      }
+
+      // show page by route
+      function showRoute(route) {
+        // fallback to home if unknown
+        if (!routes[route]) route = 'home';
+        // hide all pages
+        Object.values(routes).forEach(id => document.getElementById(id).classList.remove('active'));
+        // show chosen
+        const el = document.getElementById(routes[route]);
+        if (el) el.classList.add('active');
+        // update nav highlight
+        setActiveLink(route);
+        // set document title for nicer UX
+        document.title = 'Farmers Connect — ' + route[0].toUpperCase() + route.slice(1);
+        // update hash cleanly
+        if (location.hash !== '#/' + route) {
+          history.replaceState(null, '', '#/' + route);
+        }
+      }
+
+      // parse hash like "#/marketplace" -> "marketplace"
+      function parseHash() {
+        const h = location.hash || '#/home';
+        const parts = h.replace(/^#\/?/, '').split('/');
+        return parts[0] || 'home';
+      }
+
+      // handle hashchange and initial load
+      window.addEventListener('hashchange', () => showRoute(parseHash()));
+      // initial route
+      showRoute(parseHash());
+
+      // optionally support clicks on links that don't set hash (graceful)
+      document.querySelectorAll('a[href^="#/"]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const r = a.getAttribute('href').replace('#/','');
+          showRoute(r);
+        });
+      });
+
+      // contact form (demo only)
+      const form = document.getElementById('contact-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const msg = document.getElementById('contact-msg');
+          msg.style.display = 'block';
+          msg.textContent = "Thanks! Message received (demo only).";
+          form.reset();
+        });
+      }
+
+      // If the user loaded root without a hash, ensure we push one
+      if (!location.hash) history.replaceState(null,'','#/home');
+    })();
+  </script>
+</body>
+</html>
